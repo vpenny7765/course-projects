@@ -1,0 +1,48 @@
+main()
+immediately verify user input = 6 arguments, otherwise print error message
+initialize variables and set them equal to the users respective argument.
+ex. char* oldFile = argv[1];
+Declare an array of TeamMember structs that will be passed through load_data.
+Since load_data returns a pointer to the file header, initialize a pointer that points
+to the returned value.
+add_data also returns a pointer to its file header, so initialize a pointer that points
+to the returned value.
+after comparing each files respective headers to ensure data was computed smoothly
+output final results to the file
+after outputting is done, free all memory off of the heap and end the program
+
+
+load_data()
+open oldData file
+call malloc to store the header making sure an appropriate amount of characters are allocated.
+have a for loop that during each iteration:
+assigns values to ID, lastName, and firstName
+use malloc to create an array of floats (or ints, all examples in canvas return ints, project says float. TEST AUTOGRADER)
+times the numStats. Have another for loop run while var < numStats to actually populate this iterations' array on the heap
+one the outer for loop finishes executing close the file and return the pointer to the file header.
+
+add_data()
+open newData file
+call malloc to store the fileHeader making sure an appropriate amount of characters are allocated.
+since memory is already on the heap, no dynamic memory allocation is needed. Instead directly modify it.
+Have a while loop that verifies each row of the file (==3) and while this is true 
+have a for loop run that compares the ID of that row to the same ID present in theTeam[]. Basically compare file ID to heap ID
+if same += data for each column. 
+close file
+and return header
+
+print_data()
+open targetOutput file
+the data on the heap is now updated to the most recent and accurate numStats
+print the header first (pass in either the oldData header or newData header) 
+have a for loop that runs while i < size (while i is less than the # of players in oldData file, this depends on user arg #6)
+have another inner for loop that poplulates each # column. while i < numStats, and directly print data from the heap.
+Each piece of data appears to be separated by a tab in each example.
+close file after done writing (after outer for loop finishes executing)
+
+free_memory()
+freeing the headers is simple
+freeing array of structs and corresponding information requires a for loop
+for i < size 
+free(theTeam[i].memberData)
+

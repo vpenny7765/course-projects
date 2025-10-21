@@ -1,0 +1,20 @@
+analyze_team.c reads data from an oldData file and a newData file then produces
+an output file with updated data.
+The file output follows the same formatting as the oldData file though
+there is verification to ensure oldData and newData have the same file header.
+The pseudocode and program are entirely my own with the exception of comparing strings.
+@https://www.geeksforgeeks.org/strcmp-in-c/
+
+The compile command is:
+make
+
+To recompile:
+1. make clean
+2. make
+
+The run command is:
+./teamData oldData.txt newData.txt output.txt numStats numPlayers
+
+where oldData.txt is the name of the file to update, newData.txt is the name of the file with the data to add on to oldData and output.txt is the file to write the updated data to.
+numStats is the number of additional columns the program should expect (exlcluding ID, firstName, and lastName).
+numPlayers is the number of rows the program should expect (excluding the file header)

@@ -1,0 +1,2 @@
+main()
+Initialize two float variables to store the amount paid and cost of an item. 

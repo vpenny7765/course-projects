@@ -1,0 +1,30 @@
+(main) 
+Initialize name, profit, revenue, userChoice, and itemCode
+Prompt the user with what function they want to run
+Validate input, then ask for the name of the file to perform calculations on
+open the file after user enters its name
+in the case of option 3, additionally prompt the user for the itemCode
+Call function to respective user choice and output to terminal, closing file after
+
+overall_revenue(FILE *f1)
+Initalize total_revenue, item_code, number_sold, menu_price, and purchase_cost
+Have a while loop continuously read and assign values while there is also 4 values per line in the file
+The body will increment the total_revenue variable on each line based on menu_price * number_sold
+return total_revenue
+
+overall_profit(FILE *f1)
+Intialize total_purchaseCost, item_code, number_sold, menu_price, purchase_cost, and revenue_total
+Have a while loop continuously read and assign values for each line in the file that has 4 values.
+The body will increment revenue_total and total_purchaseCost from each line in the file
+return revenue_total minus total_purchaseCost which is overall profit.
+
+report_one(FILE *f1, int item)
+Initialize item_code, number_sold, menu_price, purchase_cost, profit, revenue, and found.
+Have a while loop continuously read and assign values for each line in the file that has 4 values
+and while found is equal to 0
+Body contains an if statement that compares the item code to the int item passed into the function.
+While found is 0 and the item codes are equal
+update found to indicate the item has been found and values recorded
+update revenue and profit
+output to the terminal
+

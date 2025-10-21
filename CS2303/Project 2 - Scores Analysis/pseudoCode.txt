@@ -1,0 +1,34 @@
+main()
+Immediately check if the user's command line argument is valid, if yes 
+program continues running. Otherwise print error message.
+Initialize a 2d array, teamData.
+Initialize totals[], wins[], and is_top[] for upcoming steps
+call load_data to start processing data from each input file.
+call findTotals and findWins to start populating their respective totals[] and wins[]
+call findTop to determine winners of that year and output to the terminal
+
+load_data()
+Open a file so data can be read, initialize int year to store the year that is being read.
+Input the read data into the 2d "master" array so that values can be used later.
+close the file and return the year so it can be used in results.txt
+
+findTotals()
+initialize totals[] to be an empty array the size of present teams (10)
+process each match and add points gained to each team in totals[] while i is less than 45 (the assumed # of rows in each file)
+get the score for each match from the 2d array, and then += to total for both home and away as the for loop accumulates
+
+findWins()
+initialize wins[] to be an empty array the size of present teams (10)
+process each match and add 1 point to the winning team of each match that is processed. this is all while i is less than 45
+if both teams scored the same amount of points. i.e a tie both teams receieve +1 win.
+
+findTop()
+initialize three variables, one being to store the highest # of wins, another for total points (used as a tiebreaker), and another as a 
+"tie flag". 
+Search through wins[] to find the highest number of wins during a year, then in a separate for loop, find the team # (index) of that team and 
+modify is_top[] by marking that top team with a 1
+next check if there are multiple teams with the same win #, if so, use total points as a tie breaker.
+Sift out teams that are not marked (have 0 as their value)
+if there are multiple topTeams, return 2 indicating a tie otherwise the program returns 1 signifying one winner. 
+
+
